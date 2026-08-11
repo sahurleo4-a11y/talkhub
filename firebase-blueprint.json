@@ -1,0 +1,78 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profiles and settings synchronized with Google Auth.",
+      "documents": {
+        "{uid}": {
+          "fields": {
+            "name": {
+              "type": "string",
+              "description": "User's display name or persona name."
+            },
+            "email": {
+              "type": "string",
+              "description": "User's email address."
+            },
+            "photoURL": {
+              "type": "string",
+              "description": "URL to the user's Google profile picture."
+            },
+            "livingState": {
+              "type": "string",
+              "description": "Selected state/region."
+            },
+            "realCountry": {
+              "type": "string",
+              "description": "User's real country."
+            },
+            "language": {
+              "type": "string",
+              "description": "Preferred interface language."
+            },
+            "createdAt": {
+              "type": "timestamp",
+              "description": "When the account was first created."
+            }
+          }
+        }
+      }
+    },
+    "communityIdeas": {
+      "description": "Persisted community ideas and suggestions.",
+      "documents": {
+        "{ideaId}": {
+          "fields": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "authorId": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "timestamp"
+            },
+            "messages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "text": { "type": "string" },
+                  "senderName": { "type": "string" },
+                  "senderId": { "type": "string" },
+                  "timestamp": { "type": "timestamp" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
